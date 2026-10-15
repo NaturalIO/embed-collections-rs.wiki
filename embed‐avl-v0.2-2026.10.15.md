@@ -68,5 +68,5 @@ remove_rand|avl(box)|avl(arc)
 iter|avl(box)|avl(arc)
 -|-|-
 1k|240.88|215.42
-10k78.701|68.385
+10k|78.701|68.385
 1M|6.7411|6.5869
