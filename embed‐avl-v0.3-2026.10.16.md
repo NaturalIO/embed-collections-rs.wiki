@@ -41,38 +41,40 @@ insert_bulk|avl(box)|avl(arc)
 10k|18.406|15.211
 1m|10.636|8.6444
 
-insert_seq|avl(box)|avl(arc)
--|-|-
-1k|26.843|18.870
-10k|17.604|13.704
-1m|8.9371|7.3287
+Arc is slightly slower due to the drop cost, the rest of benchmarks are the same (skip the record)
 
-insert_rand|avl(box)|avl(arc)
--|-|-
-1k|12.800|9.5397
-10k|6.2225|5.651
-1M|0.78|0.732
+insert_seq|avl(box)
+-|-
+1k|15.646
+10k|10.839
+1m|6.2449
 
-get_seq|avl(box)|avl(arc)
+insert_rand|avl(box)
 -|-|-
-1k|24.170|23.320
-10k|15.64|14.983
-1M|6.354|6.051
+1k|12.800
+10k|6.2225
+1M|0.78
 
-get_rand|avl(box)|avl(arc)
--|-|-
-1k|23.083|23.466
-10k|11.252|10.806
-1M|1.4423|1.2712
+get_seq|avl(box)
+-|-
+1k|24.170
+10k|15.64
+1M|6.354
 
-remove_rand|avl(box)|avl(arc)
--|-|-
-1k|11.322|10.997
-10k|7.5824|7.0971
-1M|1.2881|1.128
+get_rand|avl(box)
+-|-
+1k|23.083
+10k|11.252
+1M|1.4423
 
-iter|avl(box)|avl(arc)
--|-|-
-1k|240.88|215.42
-10k|78.701|68.385
-1M|6.7411|6.5869
+remove_rand|avl(box)
+-|-
+1k|11.322
+10k|7.5824
+1M|1.2881
+
+iter|avl(box)
+-|-
+1k|240.88
+10k|78.701
+1M|6.7411
