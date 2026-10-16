@@ -35,6 +35,12 @@ impl Borrow<u32> for IntAvlNode {
 impl_ord_with_borrow!(IntAvlNode, u32);
 ```
 
+insert_bulk|avl(box)|avl(arc)
+-|-|-
+1k|26.597|21.060
+10k|18.406|15.211
+1m|10.636|8.6444
+
 insert_seq|avl(box)|avl(arc)
 -|-|-
 1k|26.843|18.870
