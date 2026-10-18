@@ -50,7 +50,7 @@ insert_seq|avl(box)
 1m|6.2449
 
 insert_rand|avl(box)
--|-|-
+-|-
 1k|11.669
 10k|5.7169
 1M|0.78
