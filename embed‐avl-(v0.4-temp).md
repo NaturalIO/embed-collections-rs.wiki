@@ -35,19 +35,23 @@ impl Borrow<u32> for IntAvlNode {
 impl_ord_with_borrow!(IntAvlNode, u32);
 ```
 
-insert_bulk|avl(box)|avl(arc)
--|-|-
-1k|26.597|21.060
-10k|18.406|15.211
-1m|10.636|8.6444
-
-Arc is slightly slower due to the drop cost, the rest of benchmarks are the same (skip the record)
 
 insert_seq|avl(box)
 -|-
 1k|15.646
 10k|10.839
 1m|6.2449
+
+
+insert_bulk|avl(box)|avl(arc)
+-|-|-
+1k|26.597|21.060
+10k|18.406|15.211
+1m|10.636|8.6444
+
+"inster_bulk" case is using Entry::append_unchecked recipe, skip the redundant descend from root compared to "insert_seq" case.
+
+(Arc is slightly slower due to the drop cost, the rest of benchmarks are the same (skip the record))
 
 insert_rand|avl(box)
 -|-
@@ -73,13 +77,14 @@ remove_rand|avl(box)
 10k|7.5824
 1M|1.2881
 
+# Optimize result
+
 iter|avl(box)
 -|-
 1k|240.88
 10k|78.701
 1M|6.7411
 
-We can see below, old `post_order` drop is slower than new `into_iter`, so we decided to reuse into_iter for drop. (possible better cache coherence)
 
 drop|post_order_box(old)|into_iter_box
 -|-|-
@@ -87,3 +92,4 @@ drop|post_order_box(old)|into_iter_box
 10k|38.312|43.706
 1M|5.8585|7.358
 
+We can see that the old `post_order` drop is slower than the new `into_iter`, so we decided to reuse into_iter for drop. (possibly better cache coherence)
