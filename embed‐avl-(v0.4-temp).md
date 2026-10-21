@@ -71,13 +71,14 @@ get_rand|avl(box)
 10k|11.252
 1M|1.4423
 
-remove_rand|avl(box)
--|-
-1k|11.322
-10k|7.5824
-1M|1.2881
-
 ## Optimized cases
+
+
+remove_rand|avl(box) before|avl(box) after
+-|-|-
+1k|11.322|12.342
+10k|7.5824|7.8016
+1M|1.2881|1.2920
 
 iter|avl(box)
 -|-
