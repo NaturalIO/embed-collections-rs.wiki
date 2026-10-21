@@ -1,4 +1,4 @@
-**benchmark**
+## benchmark setting
 
 platform: intel i7-8550U, rust 1.97.
 
@@ -34,7 +34,7 @@ impl Borrow<u32> for IntAvlNode {
 }
 impl_ord_with_borrow!(IntAvlNode, u32);
 ```
-
+## Previous cases
 
 insert_seq|avl(box)
 -|-
@@ -77,14 +77,13 @@ remove_rand|avl(box)
 10k|7.5824
 1M|1.2881
 
-# Optimize result
+## Optimized cases
 
 iter|avl(box)
 -|-
 1k|240.88
 10k|78.701
 1M|6.7411
-
 
 drop|post_order_box(old)|into_iter_box
 -|-|-
