@@ -85,11 +85,11 @@ drop|into_iter_box
 
 ## Optimized cases
 
-remove_seq|(box) before
--|-
-1k|31.188
-10K|27.582
-1M|16.526
+remove_seq|(box) before|after
+-|-|-
+1k|31.188|35.953
+10K|27.582|29.290
+1M|16.526|17.734
 
 remove_rand|avl(box) before|avl(box) after
 -|-|-
