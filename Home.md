@@ -7,3 +7,5 @@ Welcome to the embed-collections-rs wiki!
 # avl benchmarks
 
 [v0.3-2026.10.16](embed‐avl-v0.3-2026.10.16)
+
+[v0.4-2026.10.22](embed‐avl-0.4-(into_iter-&-drop))
