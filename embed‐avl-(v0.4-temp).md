@@ -38,15 +38,15 @@ impl_ord_with_borrow!(IntAvlNode, u32);
 
 insert_seq|avl(box)
 -|-
-1k|15.646
-10k|10.839
+1K|15.646
+10K|10.839
 1m|6.2449
 
 
 insert_bulk|avl(box)|avl(arc)
 -|-|-
-1k|26.597|21.060
-10k|18.406|15.211
+1K|26.597|21.060
+10K|18.406|15.211
 1m|10.636|8.6444
 
 "inster_bulk" case is using Entry::append_unchecked recipe, skip the redundant descend from root compared to "insert_seq" case.
@@ -55,41 +55,47 @@ insert_bulk|avl(box)|avl(arc)
 
 insert_rand|avl(box)
 -|-
-1k|11.669
-10k|5.7169
+1K|11.669
+10K|5.7169
 1M|0.78
 
 get_seq|avl(box)
 -|-
-1k|24.170
-10k|15.64
+1K|24.170
+10K|15.64
 1M|6.354
 
 get_rand|avl(box)
 -|-
-1k|23.083
-10k|11.252
+1K|23.083
+10K|11.252
 1M|1.4423
-
-## Optimized cases
-
-
-remove_rand|avl(box) before|avl(box) after
--|-|-
-1k|11.322|12.342
-10k|7.5824|7.8016
-1M|1.2881|1.2920
 
 iter|avl(box)
 -|-
-1k|240.88
-10k|78.701
+1K|240.88
+10K|78.701
 1M|6.7411
 
-drop|post_order_box(old)|into_iter_box
+drop|into_iter_box
 -|-|-
-1k|55.999|59.382
-10k|38.312|43.706
-1M|5.8585|7.358
+1K|59.382
+10K|43.706
+1M|7.358
+
+## Optimized cases
+
+remove_seq|(box) before
+-|-
+1k|31.188
+10K|27.582
+1M|16.526
+
+remove_rand|avl(box) before|avl(box) after
+-|-|-
+1K|11.322|12.342
+10K|7.5824|7.8016
+1M|1.2881|1.2920
+
 
 We can see that the old `post_order` drop is slower than the new `into_iter`, so we decided to reuse into_iter for drop. (possibly better cache coherence)
