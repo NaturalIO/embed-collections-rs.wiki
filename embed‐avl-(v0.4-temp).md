@@ -93,8 +93,8 @@ remove_seq|(box) before|after
 
 remove_rand|avl(box) before|avl(box) after
 -|-|-
-1K|11.322|12.342
-10K|7.5824|7.8016
+1K|11.322|12.710
+10K|7.5824|7.8776
 1M|1.2881|1.2920
 
 
