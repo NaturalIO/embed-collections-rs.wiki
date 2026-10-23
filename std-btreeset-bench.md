@@ -1,5 +1,11 @@
 This bench is to compare with AvlTree and assess the need to implement a BTreeSet of our own.
 
+# Condition
+
+platform: intel i7-8550U, rust 1.97.
+
+Measured in million ops for different size of dataset
+
 ```
 #[derive(Default, Debug, PartialEq, PartialOrd, Ord, Eq)]
 struct IntNode {
