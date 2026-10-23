@@ -1,4 +1,4 @@
-This bench is to compare with AvlTree, and assess the need to impl BTreeSet of our own.
+This bench is to compare with AvlTree and assess the need to implement a BTreeSet of our own.
 
 ```
 #[derive(Default, Debug, PartialEq, PartialOrd, Ord, Eq)]
@@ -20,47 +20,57 @@ fn new_intnode_box(i: u32) -> Box<IntNode> {
 ```
 ## Result
 
+
 insert_seq|std
 -|-
-1k|15.646
+1k|14.832
 10k|10.839
-1m|6.2449
+1m|7.5195
 
 insert_rand|std
 -|-
-1k|12.486
-10k|7.0751
-1M|0.949
+1k|12.544
+10k|7.09
+1M|0.951
 
 get_seq|std
 -|-
-1k|
-10k|15.64
-1M|6.354
+1K|31.705
+10K|24.485
+1M|15.593
 
-get_rand|avl(box)
+get_rand|std
 -|-
-1k|23.083
-10k|11.252
-1M|1.4423
+1K|24.640
+10K|11.684
+1M|1.5484
 
-
-remove_rand|avl(box)
+remove_seq|std
 -|-
-1k|11.322
-10k|7.5824
-1M|1.2881
+1K|31.684
+10K|25.341
+1M|16.882
 
-## Optimized cases
-
-iter|avl(box)
+remove_rand|std
 -|-
-1k|240.88
-10k|78.701
-1M|6.7411
+1K|12.496
+10K|8.6591
+1M|1.5484
 
-drop|post_order_box(old)|into_iter_box
--|-|-
-1k|55.999|59.382
-10k|38.312|43.706
-1M|5.8585|7.358
+iter|std
+-|-
+1K|297.86
+10K|253.95
+1M|38.607
+
+into_iter_box|std
+-|-
+1K|49.565
+10K|50.956
+1M|5.9180
+
+drop|std
+-|-
+1K|31.622
+10K|54.522
+1M|5.9725
