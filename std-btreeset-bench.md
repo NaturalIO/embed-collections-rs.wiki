@@ -80,3 +80,8 @@ drop|std
 1K|31.622
 10K|54.522
 1M|5.9725
+
+## Conclusion
+We can see insert_seq, insert_rand is slightly better, remove_seq, remove_rand. get_rand is the same,  
+get_seq is better, iter is significantly better.
+
