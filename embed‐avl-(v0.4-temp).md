@@ -77,7 +77,13 @@ iter|avl(box)
 10K|78.701
 1M|6.7411
 
-drop|into_iter_box
+iter|avl(box)
+-|-
+1k|240.88
+10k|78.701
+1M|6.7411
+
+drop(into_iter)|avl(box)
 -|-|-
 1K|59.382
 10K|43.706
