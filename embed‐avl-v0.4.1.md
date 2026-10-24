@@ -84,7 +84,7 @@ iter|avl(box)
 1M|6.7411
 
 drop(into_iter)|avl(box)
--|-|-
+-|-
 1K|59.382
 10K|43.706
 1M|7.358
