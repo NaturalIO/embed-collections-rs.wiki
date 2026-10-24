@@ -4,7 +4,9 @@ This bench is to compare with AvlTree and assess the need to implement a BTreeSe
 
 platform: intel i7-8550U, rust 1.97.
 
-Measured in million ops for different size of dataset
+Measured in million ops for different dataset sizes.
+
+A boxed item is put into BTreeSet, comparable to an intrusive AvlTree.
 
 ```
 #[derive(Default, Debug, PartialEq, PartialOrd, Ord, Eq)]
