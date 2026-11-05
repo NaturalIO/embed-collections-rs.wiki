@@ -91,9 +91,10 @@ into_iter|avl(box) before|after
 1K|59.382|59.779
 10K|43.706|45.956
 1M|7.358|6.7045
-6.7045
+
 
 # Conclusion
+
 The speed of insert_rand / get_seq / get_rand is improved due to optimize of match.
 Remove is slightly better due to packing parent direction with parent pointer.
 Struct size is smaller, but performance improvement is not obvious.
