@@ -34,7 +34,7 @@ impl Borrow<u32> for IntAvlNode {
 }
 impl_ord_with_borrow!(IntAvlNode, u32);
 ```
-# Benchmark result
+## Benchmark result
 
 insert_bulk|avl(box) before|avl(box) after
 -|-|-
@@ -93,7 +93,7 @@ into_iter|avl(box) before|after
 1M|7.358|6.7045
 
 
-# Conclusion
+## Conclusion
 
 The speed of insert_rand / get_seq / get_rand is improved due to optimize of match.
 Remove is slightly better due to packing parent direction with parent pointer.
