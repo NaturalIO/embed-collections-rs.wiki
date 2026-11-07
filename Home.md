@@ -2,7 +2,7 @@ Welcome to the embed-collections-rs wiki!
 
 # embed-btree benchmarks:
 
-[v0.4-2026.10.11](embed‐btree-v0.4-2026.10.11)
+- [v0.4-2026.10.11](embed‐btree-v0.4-2026.10.11)
 
 # avl benchmarks
 
