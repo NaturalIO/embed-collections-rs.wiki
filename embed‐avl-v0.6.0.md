@@ -67,7 +67,7 @@ insert_seq|avl(box) before|after
 
 (regression due to the change of cmp function)
 
-insert_rand|avl(box) before after
+insert_rand|avl(box) before| after
 -|-|-
 1K|14.011|12.404
 10K|7.4380|6.9473
