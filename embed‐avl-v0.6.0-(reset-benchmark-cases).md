@@ -51,6 +51,29 @@ insert_bulk|avl(box) before|avl(box) after
 
 "inster_bulk" case is using Entry::append_unchecked recipe, skip the redundant descend from root compared to "insert_seq" case.
 
+remove_by_ref|avl(arc)
+-|-
+1K|23.178
+10K|15.028
+1M|2.6467
+
+## Previous cases
+
+insert_seq|avl(box) before|after
+-|-|-
+1K|17.832|15.160
+10K|12.546|10.741
+1m|6.3788|4.8168
+
+(regression due to the change of cmp function)
+
+insert_rand|avl(box) before after
+-|-|-
+1K|14.011|12.404
+10K|7.4380|6.9473
+1M|0.824|0.8168
+
+(regression due to the change of cmp function, and inserting duplicate nodes that previous ignore)
 
 remove_seq_by_key|(box) before|after
 -|-|-
@@ -68,25 +91,6 @@ remove_rand_by_key|avl(box) before|avl(box) after
 
 (remove_rand_by_key is the renamed from remove_rand in previous benchmark, probably speed up due to cmp)
 
-remove_by_ref|avl(arc)
--|-
-1K|23.178
-10K|15.028
-1M|2.6467
-
-## Previous cases
-
-insert_seq|avl(box)
--|-
-1K|17.832
-10K|12.546
-1m|6.3788
-
-insert_rand|avl(box)
--|-
-1K|14.011
-10K|7.4380
-1M|0.824
 
 get_seq|avl(box)
 -|-
